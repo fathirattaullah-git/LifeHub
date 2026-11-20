@@ -64,7 +64,9 @@
   color: var(--bg-card);
   transform: translateX(-100%);
   visibility: hidden;
-  transition: transform 0.2s ease, visibility 0.2s;
+  transition:
+    transform 0.2s ease,
+    visibility 0.2s;
 }
 
 .sidebarOpen {

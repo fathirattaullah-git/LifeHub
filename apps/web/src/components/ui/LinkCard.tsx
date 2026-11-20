@@ -9,7 +9,12 @@ interface LinkCardProps {
   description: string;
 }
 
-export function LinkCard({ to, icon: Icon, title, description }: LinkCardProps) {
+export function LinkCard({
+  to,
+  icon: Icon,
+  title,
+  description,
+}: LinkCardProps) {
   return (
     <Link to={to} className={styles.linkCard}>
       <span className={styles.iconWrap}>

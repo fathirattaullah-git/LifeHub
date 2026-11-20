@@ -1,27 +1,27 @@
 :root {
-  --brand-950: #10243B;
-  --brand-900: #142D49;
-  --brand-800: #1D3D60;
-  --brand-700: #28527A;
-  --brand-600: #356A98;
-  --accent-green: #16C963;
-  --accent-green-dark: #0D9F4D;
-  --accent-green-soft: #E6F8EE;
+  --brand-950: #10243b;
+  --brand-900: #142d49;
+  --brand-800: #1d3d60;
+  --brand-700: #28527a;
+  --brand-600: #356a98;
+  --accent-green: #16c963;
+  --accent-green-dark: #0d9f4d;
+  --accent-green-soft: #e6f8ee;
 
-  --bg-main: #F3F7FC;
-  --bg-card: #FFFFFF;
-  --bg-muted: #F2F4F7;
+  --bg-main: #f3f7fc;
+  --bg-card: #ffffff;
+  --bg-muted: #f2f4f7;
   --text-primary: #101828;
   --text-secondary: #344054;
   --text-muted: #667085;
-  --border-color: #E4E7EC;
+  --border-color: #e4e7ec;
 
-  --color-danger: #D92D20;
-  --color-warning: #DC6803;
-  --color-info: #1570EF;
+  --color-danger: #d92d20;
+  --color-warning: #dc6803;
+  --color-info: #1570ef;
 
-  --font-main: Inter, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+  --font-main:
+    Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   --space-1: 4px;
   --space-2: 8px;
