@@ -1,0 +1,41 @@
+.hero {
+  max-width: 720px;
+  padding: var(--space-10) 0 var(--space-12);
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand-600);
+}
+
+.title {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 700;
+  color: var(--brand-950);
+}
+
+.lead {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.featureTitle {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.featureText {
+  margin-top: var(--space-2);
+  color: var(--text-secondary);
+}
