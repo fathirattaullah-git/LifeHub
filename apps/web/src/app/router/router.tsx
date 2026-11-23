@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, type RouteObject } from 'react-router-dom';
 import { NotFoundPage } from '../../components/feedback/NotFoundPage';
 import { PlaceholderPage } from '../../components/feedback/PlaceholderPage';
 import { DashboardPage } from '../../features/dashboard/pages/DashboardPage';
@@ -7,7 +7,7 @@ import { ToolsPage } from '../../features/tools/pages/ToolsPage';
 import { AppLayout } from '../../layouts/AppLayout';
 import { PublicLayout } from '../../layouts/PublicLayout';
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     element: <PublicLayout />,
     children: [
@@ -132,4 +132,6 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+];
+
+export const router = createBrowserRouter(routes);
