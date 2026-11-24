@@ -37,6 +37,9 @@ class EnvironmentVariables {
   @Matches(NOT_PLACEHOLDER, { message: 'JWT_ACCESS_SECRET masih nilai contoh' })
   JWT_ACCESS_SECRET!: string;
 
+  @Matches(/^\d+[smhd]$/, {
+    message: 'JWT_ACCESS_TTL harus berformat angka+satuan, contoh 15m atau 7d',
+  })
   @IsString()
   @IsNotEmpty()
   JWT_ACCESS_TTL!: string;
@@ -48,6 +51,9 @@ class EnvironmentVariables {
   })
   JWT_REFRESH_SECRET!: string;
 
+  @Matches(/^\d+[smhd]$/, {
+    message: 'JWT_ACCESS_TTL harus berformat angka+satuan, contoh 15m atau 7d',
+  })
   @IsString()
   @IsNotEmpty()
   JWT_REFRESH_TTL!: string;

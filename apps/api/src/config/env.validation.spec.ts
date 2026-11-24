@@ -38,4 +38,10 @@ describe('validateEnv', () => {
       }),
     ).toThrow('JWT_REFRESH_SECRET');
   });
+
+  it('menolak format TTL yang salah', () => {
+    expect(() =>
+      validateEnv({ ...validEnv, JWT_ACCESS_TTL: '15 menit' }),
+    ).toThrow('JWT_ACCESS_TTL');
+  });
 });
