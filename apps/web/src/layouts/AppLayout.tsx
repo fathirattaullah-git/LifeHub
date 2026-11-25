@@ -1,10 +1,12 @@
+import { LogOut, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
-import { navItems } from './navigation';
+import { useAuth } from '../features/auth/useAuth';
 import styles from './AppLayout.module.css';
+import { navItems } from './navigation';
 
 export function AppLayout() {
+  const { user, logout } = useAuth();
   const [isNavOpen, setIsNavOpen] = useState(false);
 
   useEffect(() => {
@@ -89,6 +91,25 @@ export function AppLayout() {
             })}
           </ul>
         </nav>
+
+        <div className={styles.sidebarFooter}>
+          <span className={styles.userName}>
+            {user?.displayName ?? user?.email}
+          </span>
+          {user?.displayName && (
+            <span className={styles.userEmail}>{user.email}</span>
+          )}
+          <button
+            type="button"
+            className={styles.logoutButton}
+            onClick={() => {
+              void logout();
+            }}
+          >
+            <LogOut size={20} aria-hidden="true" />
+            <span>Keluar</span>
+          </button>
+        </div>
       </aside>
 
       <main id="main-content" className={styles.main}>

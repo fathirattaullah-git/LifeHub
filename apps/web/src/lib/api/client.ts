@@ -1,49 +1,33 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL as string | undefined;
+import { getAccessToken, refreshSession } from '../auth/session';
+import { ApiError, httpRequest, type HttpOptions } from './http';
 
-if (!API_BASE_URL) {
-  throw new Error('VITE_API_BASE_URL belum diatur di apps/web/.env');
+export { ApiError };
+
+function withAuth(options: HttpOptions): HttpOptions {
+  const token = getAccessToken();
+  if (!token) return options;
+  return {
+    ...options,
+    headers: { ...options.headers, Authorization: `Bearer ${token}` },
+  };
 }
 
-export class ApiError extends Error {
-  status: number;
-  code?: string;
-
-  constructor(status: number, message: string, code?: string) {
-    super(message);
-    this.name = 'ApiError';
-    this.status = status;
-    this.code = code;
-  }
-}
-
-interface ErrorBody {
-  message?: string;
-  code?: string;
-}
-
+/** Request ke endpoint privat: memasang token dan memperbaruinya saat 401. */
 export async function apiRequest<T>(
   path: string,
-  options: RequestInit = {},
+  options: HttpOptions = {},
 ): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-    credentials: 'include',
-  });
+  try {
+    return await httpRequest<T>(path, withAuth(options));
+  } catch (error) {
+    if (!(error instanceof ApiError) || error.status !== 401) {
+      throw error;
+    }
 
-  const body: unknown = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    const errorBody = body as ErrorBody | null;
-    throw new ApiError(
-      response.status,
-      errorBody?.message ?? 'Terjadi kesalahan pada server',
-      errorBody?.code,
-    );
+    const session = await refreshSession();
+    if (!session) {
+      throw error;
+    }
+    return httpRequest<T>(path, withAuth(options));
   }
-
-  return body as T;
 }

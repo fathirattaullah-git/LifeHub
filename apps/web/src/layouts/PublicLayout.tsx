@@ -1,8 +1,11 @@
+import { useAuth } from '../features/auth/useAuth';
 import { Link, Outlet } from 'react-router-dom';
 import { ButtonLink } from '../components/ui/ButtonLink';
 import styles from './PublicLayout.module.css';
 
 export function PublicLayout() {
+  const { status } = useAuth();
+
   return (
     <div className={styles.wrapper}>
       <a href="#main-content" className="skip-link">
@@ -14,10 +17,17 @@ export function PublicLayout() {
           LifeHub
         </Link>
         <nav aria-label="Akun" className={styles.actions}>
-          <ButtonLink to="/login" variant="ghost">
-            Masuk
-          </ButtonLink>
-          <ButtonLink to="/register">Daftar</ButtonLink>
+          {status === 'authenticated' && (
+            <ButtonLink to="/dashboard">Dashboard</ButtonLink>
+          )}
+          {status === 'unauthenticated' && (
+            <>
+              <ButtonLink to="/login" variant="ghost">
+                Masuk
+              </ButtonLink>
+              <ButtonLink to="/register">Daftar</ButtonLink>
+            </>
+          )}
         </nav>
       </header>
 

@@ -1,6 +1,7 @@
 import { ButtonLink } from '../../../components/ui/ButtonLink';
 import { Card } from '../../../components/ui/Card';
 import styles from './LandingPage.module.css';
+import { useAuth } from '../../auth/useAuth';
 
 const features = [
   {
@@ -18,6 +19,8 @@ const features = [
 ];
 
 export function LandingPage() {
+  const { status } = useAuth();
+
   return (
     <>
       <section className={styles.hero}>
@@ -30,12 +33,20 @@ export function LandingPage() {
           pencatatan keuangan pribadi tanpa perlu berpindah-pindah website.
         </p>
         <div className={styles.actions}>
-          <ButtonLink to="/register" size="lg">
-            Daftar sekarang
-          </ButtonLink>
-          <ButtonLink to="/login" variant="secondary" size="lg">
-            Masuk
-          </ButtonLink>
+          {status === 'authenticated' ? (
+            <ButtonLink to="/dashboard" size="lg">
+              Buka dashboard
+            </ButtonLink>
+          ) : (
+            <>
+              <ButtonLink to="/register" size="lg">
+                Daftar sekarang
+              </ButtonLink>
+              <ButtonLink to="/login" variant="secondary" size="lg">
+                Masuk
+              </ButtonLink>
+            </>
+          )}
         </div>
       </section>
 

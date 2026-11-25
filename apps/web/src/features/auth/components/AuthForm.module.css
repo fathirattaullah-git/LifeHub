@@ -1,0 +1,22 @@
+.wrapper {
+  width: 100%;
+  max-width: 440px;
+  margin: var(--space-6) auto 0;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.footer {
+  margin-top: var(--space-5);
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.link {
+  color: var(--brand-700);
+  font-weight: 500;
+}

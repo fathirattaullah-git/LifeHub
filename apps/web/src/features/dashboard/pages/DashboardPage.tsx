@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { LinkCard } from '../../../components/ui/LinkCard';
 import { PageHeader } from '../../../components/ui/PageHeader';
+import { useAuth } from '../../auth/useAuth';
 import { ServerStatusCard } from '../components/ServerStatusCard';
 
 const shortcuts = [
@@ -43,11 +44,14 @@ const shortcuts = [
 ];
 
 export function DashboardPage() {
+  const { user } = useAuth();
+  const name = user?.displayName ?? user?.email ?? 'Pengguna';
+
   return (
     <>
       <PageHeader
         title="Dashboard"
-        description="Akses cepat ke semua modul LifeHub."
+        description={`Halo, ${name}. Akses cepat ke semua modul LifeHub.`}
       />
 
       <section aria-labelledby="akses-cepat">
