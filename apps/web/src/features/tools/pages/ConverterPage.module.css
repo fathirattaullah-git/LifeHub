@@ -1,0 +1,45 @@
+.card {
+  max-width: 640px;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.units {
+  display: grid;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.swap {
+  justify-self: center;
+}
+
+@media (min-width: 560px) {
+  .units {
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+
+.result {
+  display: block;
+  padding: var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-muted);
+}
+
+.resultHint {
+  color: var(--text-secondary);
+}
+
+.resultValue {
+  display: block;
+  margin-top: var(--space-1);
+  overflow-wrap: anywhere;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--brand-950);
+}

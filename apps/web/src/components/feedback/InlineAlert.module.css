@@ -15,3 +15,7 @@
   border-left-color: var(--accent-green-dark);
   background: var(--accent-green-soft);
 }
+
+.warning {
+  border-left-color: var(--color-warning);
+}

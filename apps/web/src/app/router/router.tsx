@@ -11,6 +11,9 @@ import { ProfilePage } from '../../features/settings/pages/ProfilePage';
 import { ToolsPage } from '../../features/tools/pages/ToolsPage';
 import { AppLayout } from '../../layouts/AppLayout';
 import { PublicLayout } from '../../layouts/PublicLayout';
+import { CalculatorPage } from '../../features/tools/pages/CalculatorPage';
+import { ConverterPage } from '../../features/tools/pages/ConverterPage';
+import { QrGeneratorPage } from '../../features/tools/pages/QrGeneratorPage';
 
 export const routes: RouteObject[] = [
   {
@@ -35,42 +38,9 @@ export const routes: RouteObject[] = [
         children: [
           { path: '/dashboard', element: <DashboardPage /> },
           { path: '/tools', element: <ToolsPage /> },
-          {
-            path: '/tools/calculator',
-            element: (
-              <PlaceholderPage
-                title="Kalkulator"
-                description="Hitung tambah, kurang, kali, dan bagi."
-                sprint="Sprint 4 (Tools)"
-                backTo="/tools"
-                backLabel="Kembali ke Tools Center"
-              />
-            ),
-          },
-          {
-            path: '/tools/converter',
-            element: (
-              <PlaceholderPage
-                title="Konverter satuan"
-                description="Ubah satuan panjang, massa, suhu, dan volume."
-                sprint="Sprint 4 (Tools)"
-                backTo="/tools"
-                backLabel="Kembali ke Tools Center"
-              />
-            ),
-          },
-          {
-            path: '/tools/qr-generator',
-            element: (
-              <PlaceholderPage
-                title="QR Code generator"
-                description="Buat QR Code dari teks atau URL."
-                sprint="Sprint 4 (Tools)"
-                backTo="/tools"
-                backLabel="Kembali ke Tools Center"
-              />
-            ),
-          },
+          { path: '/tools/calculator', element: <CalculatorPage /> },
+          { path: '/tools/converter', element: <ConverterPage /> },
+          { path: '/tools/qr-generator', element: <QrGeneratorPage /> },
           {
             path: '/productivity/tasks',
             element: (

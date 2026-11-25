@@ -1,0 +1,71 @@
+.fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: var(--space-1);
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.option {
+  position: relative;
+}
+
+.radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.text:hover {
+  background: var(--bg-muted);
+}
+
+.radio:checked + .text {
+  border-color: var(--brand-700);
+  background: var(--brand-700);
+  color: var(--bg-card);
+}
+
+/* Tanda centang: status terpilih tidak hanya dibedakan lewat warna. */
+.radio:checked + .text::before {
+  content: '✓';
+  margin-right: var(--space-2);
+}
+
+.radio:focus-visible + .text {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .text {
+    min-height: 44px;
+  }
+}
