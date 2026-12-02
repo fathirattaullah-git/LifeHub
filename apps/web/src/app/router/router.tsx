@@ -14,6 +14,7 @@ import { PublicLayout } from '../../layouts/PublicLayout';
 import { CalculatorPage } from '../../features/tools/pages/CalculatorPage';
 import { ConverterPage } from '../../features/tools/pages/ConverterPage';
 import { QrGeneratorPage } from '../../features/tools/pages/QrGeneratorPage';
+import { TasksPage } from '../../features/productivity/pages/TasksPage';
 
 export const routes: RouteObject[] = [
   {
@@ -41,16 +42,8 @@ export const routes: RouteObject[] = [
           { path: '/tools/calculator', element: <CalculatorPage /> },
           { path: '/tools/converter', element: <ConverterPage /> },
           { path: '/tools/qr-generator', element: <QrGeneratorPage /> },
-          {
-            path: '/productivity/tasks',
-            element: (
-              <PlaceholderPage
-                title="Tugas"
-                description="Kelola to-do list harianmu."
-                sprint="Sprint 5 (Productivity)"
-              />
-            ),
-          },
+          { path: '/productivity/tasks', element: <TasksPage /> },
+
           {
             path: '/productivity/notes',
             element: (

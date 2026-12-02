@@ -12,6 +12,8 @@ export function getErrorMessage(error: unknown): string {
       return 'Email atau password salah.';
     case 'EMAIL_ALREADY_REGISTERED':
       return 'Email ini sudah terdaftar. Silakan masuk.';
+    case 'TASK_NOT_FOUND':
+      return 'Tugas tidak ditemukan. Mungkin sudah dihapus.';
     case 'TOO_MANY_REQUESTS':
       return 'Terlalu banyak percobaan. Coba lagi beberapa saat lagi.';
     case 'VALIDATION_ERROR':

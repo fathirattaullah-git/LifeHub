@@ -95,3 +95,8 @@ select {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Halaman di belakang dialog modal tidak ikut ter-scroll. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}

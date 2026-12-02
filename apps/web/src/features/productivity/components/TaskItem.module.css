@@ -1,0 +1,69 @@
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--brand-700);
+  cursor: pointer;
+}
+
+.checkbox:disabled {
+  cursor: progress;
+}
+
+@media (pointer: coarse) {
+  .checkbox {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.content {
+  min-width: 0;
+}
+
+.title {
+  display: block;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.completed .title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.description {
+  margin-top: var(--space-1);
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-1);
+}

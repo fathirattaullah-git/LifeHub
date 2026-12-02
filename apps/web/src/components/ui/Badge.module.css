@@ -1,0 +1,32 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-muted);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.success {
+  border-color: var(--accent-green-dark);
+  background: var(--accent-green-soft);
+}
+
+.warning {
+  border-color: var(--color-warning);
+  background: color-mix(in srgb, var(--color-warning) 12%, var(--bg-card));
+}
+
+.danger {
+  border-color: var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger) 10%, var(--bg-card));
+}
+
+.info {
+  border-color: var(--color-info);
+  background: color-mix(in srgb, var(--color-info) 10%, var(--bg-card));
+}
