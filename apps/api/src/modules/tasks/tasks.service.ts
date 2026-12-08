@@ -125,16 +125,18 @@ export class TasksService {
   ): Promise<TaskResponse> {
     try {
       // Kondisi gabungan id + userId: milik orang lain tidak akan ditemukan.
+      // Nilai null pada kolom wajib dianggap "tidak diubah". Tipe TypeScript
+      // tidak mengizinkannya, tetapi JSON dari client bisa mengirimnya.
       return await this.prisma.task.update({
         where: { id, userId },
         data: {
-          title: dto.title,
+          title: dto.title ?? undefined,
           description:
             dto.description === undefined
               ? undefined
               : emptyToNull(dto.description),
           dueAt: dto.dueAt === undefined ? undefined : toDate(dto.dueAt),
-          isCompleted: dto.isCompleted,
+          isCompleted: dto.isCompleted ?? undefined,
         },
         select: TASK_SELECT,
       });

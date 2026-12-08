@@ -1,6 +1,5 @@
 import { createBrowserRouter, type RouteObject } from 'react-router-dom';
 import { NotFoundPage } from '../../components/feedback/NotFoundPage';
-import { PlaceholderPage } from '../../components/feedback/PlaceholderPage';
 import { GuestOnly } from '../../features/auth/components/GuestOnly';
 import { RequireAuth } from '../../features/auth/components/RequireAuth';
 import { LoginPage } from '../../features/auth/pages/LoginPage';
@@ -15,6 +14,9 @@ import { CalculatorPage } from '../../features/tools/pages/CalculatorPage';
 import { ConverterPage } from '../../features/tools/pages/ConverterPage';
 import { QrGeneratorPage } from '../../features/tools/pages/QrGeneratorPage';
 import { TasksPage } from '../../features/productivity/pages/TasksPage';
+import { NotesPage } from '../../features/productivity/pages/NotesPage';
+import { SchedulePage } from '../../features/productivity/pages/SchedulePage';
+import { FinancePage } from '../../features/finance/pages/FinancePage';
 
 export const routes: RouteObject[] = [
   {
@@ -43,37 +45,9 @@ export const routes: RouteObject[] = [
           { path: '/tools/converter', element: <ConverterPage /> },
           { path: '/tools/qr-generator', element: <QrGeneratorPage /> },
           { path: '/productivity/tasks', element: <TasksPage /> },
-
-          {
-            path: '/productivity/notes',
-            element: (
-              <PlaceholderPage
-                title="Catatan"
-                description="Simpan dan cari catatan pribadi."
-                sprint="Sprint 5 (Productivity)"
-              />
-            ),
-          },
-          {
-            path: '/productivity/schedule',
-            element: (
-              <PlaceholderPage
-                title="Jadwal"
-                description="Atur agenda berdasarkan tanggal."
-                sprint="Sprint 5 (Productivity)"
-              />
-            ),
-          },
-          {
-            path: '/finance',
-            element: (
-              <PlaceholderPage
-                title="Keuangan"
-                description="Catat pemasukan dan pengeluaran."
-                sprint="Sprint 6 (Finance)"
-              />
-            ),
-          },
+          { path: '/productivity/notes', element: <NotesPage /> },
+          { path: '/productivity/schedule', element: <SchedulePage /> },
+          { path: '/finance', element: <FinancePage /> },
           { path: '/settings/profile', element: <ProfilePage /> },
         ],
       },

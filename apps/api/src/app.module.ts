@@ -11,6 +11,9 @@ import { AuthModule } from './modules/auth/auth.module';
 import { ProfilesModule } from './modules/profiles/profiles.module';
 import { UsersModule } from './modules/users/users.module';
 import { TasksModule } from './modules/tasks/tasks.module';
+import { NotesModule } from './modules/notes/notes.module';
+import { ScheduleModule } from './modules/schedule/schedule.module';
+import { FinanceModule } from './modules/finance/finance.module';
 
 @Module({
   imports: [
@@ -25,6 +28,9 @@ import { TasksModule } from './modules/tasks/tasks.module';
     AuthModule,
     ProfilesModule,
     TasksModule,
+    NotesModule,
+    ScheduleModule,
+    FinanceModule,
   ],
   controllers: [AppController, HealthController],
   providers: [AppService, { provide: APP_GUARD, useClass: ThrottlerGuard }],

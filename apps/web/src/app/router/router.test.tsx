@@ -12,6 +12,44 @@ vi.mock('../../lib/api/health', () => ({
   getHealth: vi.fn().mockResolvedValue({ data: { status: 'ok' } }),
 }));
 
+vi.mock('../../lib/api/tasks', () => ({
+  listTasks: vi.fn().mockResolvedValue({
+    data: [],
+    meta: { page: 1, limit: 3, total: 0, totalPages: 1 },
+  }),
+}));
+
+vi.mock('../../lib/api/notes', () => ({
+  listNotes: vi.fn().mockResolvedValue({
+    data: [],
+    meta: { page: 1, limit: 3, total: 0, totalPages: 1 },
+  }),
+}));
+
+vi.mock('../../lib/api/schedule', () => ({
+  listScheduleEvents: vi.fn().mockResolvedValue({
+    data: [],
+    meta: { page: 1, limit: 3, total: 0, totalPages: 1 },
+  }),
+}));
+
+vi.mock('../../lib/api/finance', () => ({
+  listTransactions: vi.fn().mockResolvedValue({
+    data: [],
+    meta: { page: 1, limit: 15, total: 0, totalPages: 1 },
+  }),
+  getFinanceSummary: vi.fn().mockResolvedValue({
+    data: {
+      currency: 'IDR',
+      totalIncome: '0.00',
+      totalExpense: '0.00',
+      balance: '0.00',
+      transactionCount: 0,
+      byCategory: [],
+    },
+  }),
+}));
+
 const user = {
   id: 'u1',
   email: 'ani@contoh.com',
@@ -87,13 +125,13 @@ describe('routes', () => {
     ).toBeInTheDocument();
   });
 
-  it('menampilkan placeholder jujur di /finance', async () => {
+  it('menampilkan halaman keuangan di /finance bila sudah masuk', async () => {
     renderAt('/finance', signedIn);
 
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Keuangan' }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/belum tersedia/i)).toBeInTheDocument();
+    expect(await screen.findByText('Belum ada transaksi')).toBeInTheDocument();
   });
 
   it('menampilkan indikator memuat saat sesi dipulihkan', () => {

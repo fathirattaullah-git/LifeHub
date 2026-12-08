@@ -1,3 +1,7 @@
+import type { PageMeta } from './pagination';
+
+export type { PageMeta };
+
 export interface Task {
   id: string;
   title: string;
@@ -6,13 +10,6 @@ export interface Task {
   isCompleted: boolean;
   createdAt: string;
   updatedAt: string;
-}
-
-export interface PageMeta {
-  page: number;
-  limit: number;
-  total: number;
-  totalPages: number;
 }
 
 export interface TaskListResponse {

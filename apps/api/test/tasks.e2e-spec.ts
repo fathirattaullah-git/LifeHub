@@ -275,4 +275,15 @@ describe('Tasks (e2e)', () => {
     await api().get(url).set(bearer(alice)).expect(404);
     expect(await prisma.task.count({ where: { id } })).toBe(0);
   });
+
+  it('mengabaikan nilai null pada kolom wajib saat mengubah tugas', async () => {
+    const created = await createTask(alice, { title: 'Awal' }).expect(201);
+
+    const res = await patchTask(alice, created.body.data.id, {
+      title: null,
+      isCompleted: null,
+    }).expect(200);
+
+    expect(res.body.data).toMatchObject({ title: 'Awal', isCompleted: false });
+  });
 });

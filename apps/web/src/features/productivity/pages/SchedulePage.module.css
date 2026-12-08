@@ -1,0 +1,71 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.dateFilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.timezoneNote {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.groups {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.groupHeading {
+  margin-bottom: var(--space-3);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brand-900);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.total {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.stateBox {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.skeletonList {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.skeletonCard {
+  display: grid;
+  gap: var(--space-2);
+}
