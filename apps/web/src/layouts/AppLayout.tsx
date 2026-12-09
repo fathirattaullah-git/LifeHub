@@ -1,13 +1,13 @@
 import { LogOut, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { useAuth } from '../features/auth/useAuth';
+import { LogoutDialog } from '../features/auth/components/LogoutDialog';
 import styles from './AppLayout.module.css';
 import { navItems } from './navigation';
 
 export function AppLayout() {
-  const { user, logout } = useAuth();
   const [isNavOpen, setIsNavOpen] = useState(false);
+  const [isLogoutOpen, setIsLogoutOpen] = useState(false);
 
   useEffect(() => {
     if (!isNavOpen) return;
@@ -93,18 +93,10 @@ export function AppLayout() {
         </nav>
 
         <div className={styles.sidebarFooter}>
-          <span className={styles.userName}>
-            {user?.displayName ?? user?.email}
-          </span>
-          {user?.displayName && (
-            <span className={styles.userEmail}>{user.email}</span>
-          )}
           <button
             type="button"
             className={styles.logoutButton}
-            onClick={() => {
-              void logout();
-            }}
+            onClick={() => setIsLogoutOpen(true)}
           >
             <LogOut size={20} aria-hidden="true" />
             <span>Keluar</span>
@@ -117,6 +109,8 @@ export function AppLayout() {
           <Outlet />
         </div>
       </main>
+
+      {isLogoutOpen && <LogoutDialog onClose={() => setIsLogoutOpen(false)} />}
     </div>
   );
 }
