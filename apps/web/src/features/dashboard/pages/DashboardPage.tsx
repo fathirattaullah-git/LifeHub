@@ -32,7 +32,6 @@ import {
   resolveTimeZone,
 } from '../../productivity/lib/schedule-dates';
 import { formatDue } from '../../productivity/lib/task-dates';
-import { ServerStatusCard } from '../components/ServerStatusCard';
 import styles from './DashboardPage.module.css';
 
 const shortcuts = [
@@ -391,10 +390,6 @@ export function DashboardPage() {
             )}
           </Card>
         </div>
-      </section>
-
-      <section className="section">
-        <ServerStatusCard />
       </section>
     </>
   );
