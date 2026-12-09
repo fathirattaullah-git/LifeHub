@@ -19,7 +19,7 @@ import { FinanceModule } from './modules/finance/finance.module';
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
     ThrottlerModule.forRoot({
-      throttlers: [{ name: 'default', ttl: 60_000, limit: 100 }],
+      throttlers: [{ name: 'default', ttl: 60_000, limit: 100 }],    
       // Tes e2e membuat banyak akun dalam waktu singkat.
       skipIf: () => process.env.NODE_ENV === 'test',
     }),
